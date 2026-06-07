@@ -1,7 +1,12 @@
 node_modules/
 dist/
 reports/
+assets/*.html
+assets/*.md
+*.tgz
 *.log
+coverage/
+.coverage/
 .DS_Store
 
 # Internal strategy / research / planning docs — NOT for the public repo

@@ -1,6 +1,6 @@
 {
   "name": "agentguard",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Local diagnostics and prescriptions for AI coding agent waste.",
   "type": "module",
   "bin": {
@@ -18,7 +18,8 @@
     "build": "tsc -p tsconfig.json",
     "test": "node --test dist/**/*.test.js",
     "check": "npm run build && npm test",
-    "demo": "npm run build && node scripts/generate-demo.mjs"
+    "demo": "npm run build && node scripts/generate-demo.mjs",
+    "prepublishOnly": "npm run check"
   },
   "keywords": [
     "ai-agent",
@@ -34,12 +35,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/agentguard/agentguard.git"
+    "url": "git+https://github.com/wxggzz/agentguard.git"
   },
   "bugs": {
-    "url": "https://github.com/agentguard/agentguard/issues"
+    "url": "https://github.com/wxggzz/agentguard/issues"
   },
-  "homepage": "https://github.com/agentguard/agentguard#readme",
+  "homepage": "https://github.com/wxggzz/agentguard#readme",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^24.10.1",
