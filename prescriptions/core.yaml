@@ -1,0 +1,26 @@
+- id: fix-repeated-read
+  detector: repeated_read
+  message: "{basename} was read into context {readCount} times, wasting about {wastedTokens} tokens / ${wastedCost}. Move the stable facts into CLAUDE.md, or summarize the long file before continuing."
+  doc: "docs/findings/repeated-read.md"
+
+- id: fix-context-bloat-test
+  detector: context_bloat
+  when: "groupKey matches /(test|jest|vitest|pytest|go test|npm (run )?test)/i"
+  message: "The test command `{groupKey}` produced {maxTokens} tokens and repeated {count} times. Configure a quiet reporter such as --reporter=dot / --silent, or tell the agent in CLAUDE.md to keep only failing-test summaries."
+  doc: "docs/findings/context-bloat.md"
+
+- id: fix-context-bloat-generic
+  detector: context_bloat
+  message: "`{groupKey}` produced {maxTokens} tokens{repeatNote}. Summarize or paginate the output, or narrow the read first with head/grep/search."
+  doc: "docs/findings/context-bloat.md"
+
+- id: fix-failed-retry
+  detector: failed_retry
+  message: "`{key}` failed {count} times in a row. Stop the agent, summarize the error, check prerequisites, and add the command's preconditions to CLAUDE.md if this repeats."
+  doc: "docs/findings/failed-retry.md"
+
+- id: brake-loop
+  detector: zero_progress_loop
+  realtime: true
+  message: "The agent spent {steps} steps with no progress ({dominantAction}), burning about ${cost}. Interrupt and restart with a smaller step or a more specific instruction."
+  doc: "docs/findings/zero-progress-loop.md"

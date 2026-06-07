@@ -1,0 +1,55 @@
+{
+  "name": "agentguard",
+  "version": "0.0.1",
+  "description": "Local diagnostics and prescriptions for AI coding agent waste.",
+  "type": "module",
+  "bin": {
+    "agentguard": "./dist/src/cli.js"
+  },
+  "files": [
+    "assets/agentguard-report.png",
+    "dist/src",
+    "docs/findings",
+    "prescriptions",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/**/*.test.js",
+    "check": "npm run build && npm test",
+    "demo": "npm run build && node scripts/generate-demo.mjs"
+  },
+  "keywords": [
+    "ai-agent",
+    "ai-coding",
+    "claude-code",
+    "codex",
+    "agent-observability",
+    "ccusage",
+    "diagnostics",
+    "llm-cost",
+    "token",
+    "mcp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentguard/agentguard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/agentguard/agentguard/issues"
+  },
+  "homepage": "https://github.com/agentguard/agentguard#readme",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "playwright": "^1.60.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "yaml": "^2.9.0"
+  }
+}

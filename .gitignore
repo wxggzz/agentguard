@@ -1,0 +1,11 @@
+node_modules/
+dist/
+reports/
+*.log
+.DS_Store
+
+# Internal strategy / research / planning docs — NOT for the public repo
+开源项目方向调研.md
+热点与新方向调研.md
+AgentGuard-设计文档.md
+AgentGuard-实时刹车方案.md
