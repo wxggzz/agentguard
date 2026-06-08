@@ -86,6 +86,8 @@ Concrete project rule, command change, ignore rule, or workflow change.
 
 Synthetic fixtures are welcome, but real bad sessions are more valuable after sanitization.
 
+If you are not ready to open a PR, open a "Bad agent session" issue with a minimal sanitized slice. Those reports help tune existing detectors and decide which prescriptions deserve first-class support.
+
 Before contributing a real session:
 
 - remove secrets, customer data, proprietary paths, and personal content

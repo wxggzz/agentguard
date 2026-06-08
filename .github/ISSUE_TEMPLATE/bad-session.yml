@@ -1,0 +1,75 @@
+name: Bad agent session
+description: Share a sanitized AI coding agent session that wasted tokens, time, or got stuck.
+title: "[Bad session]: "
+labels:
+  - bad-session
+  - detector-feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve AgentGuard's waste rulebook.
+
+        Please sanitize anything private before attaching logs or snippets. Remove secrets, proprietary code, customer data, personal paths, and private conversation content. Keep the event shape, tool sequence, usage fields, and failure pattern if you can.
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      description: Which agent produced the session?
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: pattern
+    attributes:
+      label: Main waste pattern
+      description: Pick the closest pattern. It is fine if more than one applies.
+      options:
+        - Repeated failing command
+        - Zero-progress loop
+        - Repeated unchanged file reads
+        - Huge output/context bloat
+        - Wrong or missing finding
+        - False positive
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the failure shape in a few sentences.
+      placeholder: "Example: The agent reran the same failing npm test five times, then reread the same file twice without editing anything."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should AgentGuard report?
+      description: Tell us the finding, prescription, or behavior you expected.
+      placeholder: "Example: It should flag failed_retry after the third identical test failure and suggest using a narrower repro."
+  - type: textarea
+    id: output
+    attributes:
+      label: AgentGuard output
+      description: Paste the sanitized `agentguard report ...` or `agentguard digest ...` output if you have it.
+      render: text
+  - type: textarea
+    id: sanitized-log
+    attributes:
+      label: Sanitized session slice
+      description: Attach or paste a minimal sanitized JSONL slice if possible. Keep usage fields and event order.
+      render: jsonl
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy checklist
+      options:
+        - label: I removed secrets, tokens, customer data, proprietary code, and personal paths.
+          required: true
+        - label: I kept enough structure for the detector behavior to be reproducible.
+          required: true

@@ -19,4 +19,4 @@ Break the loop explicitly:
 - Ask for the smallest next edit and the exact verification command.
 - If the loop came from repeated failures, fix the prerequisite or test harness before re-running.
 
-This is the main signal that will become AgentGuard watch mode in v0.2, but v0.1 keeps it as report/digest evidence first.
+This is the main signal behind AgentGuard watch mode. In realtime, AgentGuard only warns; it does not kill or block the agent.

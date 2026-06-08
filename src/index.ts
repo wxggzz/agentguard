@@ -6,6 +6,7 @@ export * from "./analysis/shared.js";
 export * from "./analysis/detectors.js";
 export * from "./analysis/report.js";
 export * from "./analysis/digest.js";
+export * from "./analysis/watch.js";
 export * from "./prescriptions.js";
 export * from "./reporters/markdown.js";
 export * from "./reporters/html.js";

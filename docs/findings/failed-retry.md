@@ -17,4 +17,4 @@ Force a pause before the next retry:
 - Check missing prerequisites: env vars, database state, generated files, mocks, ports, or dependency install steps.
 - Add the prerequisite to `CLAUDE.md` if the same command fails across sessions.
 
-For watch mode later, this finding becomes a natural brake: after the third identical failure, ask the human whether to stop.
+In watch mode, this finding becomes a natural human brake: after repeated identical failure, AgentGuard warns so you can stop and force a new hypothesis before another retry.
