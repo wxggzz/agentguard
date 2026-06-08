@@ -1,6 +1,6 @@
 {
   "name": "agentguard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local diagnostics and prescriptions for AI coding agent waste.",
   "type": "module",
   "bin": {
@@ -11,6 +11,7 @@
     "dist/src",
     "docs/findings",
     "prescriptions",
+    "samples",
     "README.md",
     "LICENSE"
   ],

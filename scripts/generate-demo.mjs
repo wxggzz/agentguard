@@ -13,7 +13,7 @@ import {
 
 const root = process.cwd();
 const outDir = path.join(root, "assets");
-const fixture = path.join(root, "fixtures", "realistic-bad-session.jsonl");
+const fixture = path.join(root, "samples", "realistic-bad-session.jsonl");
 const htmlPath = path.join(outDir, "agentguard-report.html");
 const mdPath = path.join(outDir, "agentguard-report.md");
 const pngPath = path.join(outDir, "agentguard-report.png");
